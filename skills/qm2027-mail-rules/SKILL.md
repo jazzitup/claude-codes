@@ -18,11 +18,12 @@ user-invocable: true
   - `subject:("Accepted for a Parallel Talk") QM2027`
   - `subject:("Request for a Joint Presentation") QM2027`
   - `subject:("Accepted for a Poster Presentation") QM2027`
+  - `subject:("Invitation to a Poster Presentation") QM2027` (2026-12-01 추가)
   - `subject:("Information for oral presentation speakers")`
 - **문제**: Indico가 poster acceptance 등을 CERN 주소(CC)로만 보내는 경우가 있어 Gmail에 아예 안 온다.
   이 메일은 CERN Exchange 받은편지함(Mail.app)에만 있으므로 Gmail 필터가 적용되지 않는다.
-- 2026-12-01: "Abstract #N: Invitation to a Poster Presentation" 메일이 CERN 받은편지함에 1,374통 쌓였다. 문구가 달라서 규칙에 안 걸렸기 때문에 `pats`에 추가했다. Gmail 서버 필터에는 이 문구가 아직 없다.
-- **해결**: Mail.app 규칙 **`QM2027 indico mails`**를 만든다. 위 4개 제목 문구 중 하나를 포함하면 Gmail 라벨 메일함으로 이동한다.
+- 2026-12-01: "Abstract #N: Invitation to a Poster Presentation" 메일이 CERN 받은편지함에 1,374통 쌓였다. 문구가 달라서 규칙에 안 걸렸기 때문에 `pats`에 추가했다. 같은 날 Gmail 서버 필터에도 추가했다. 이 메일은 사무국 경유로 Gmail에도 온다.
+- **해결**: Mail.app 규칙 **`QM2027 indico mails`**를 만든다. `pats`의 제목 문구 중 하나를 포함하면 Gmail 라벨 메일함으로 이동한다.
   Mail.app은 Gmail 라벨을 IMAP 메일함으로 보여 주므로, 거기로 옮기면 Gmail에서 그 라벨이 붙는다.
   Mail.app 규칙은 **그 컴퓨터에서 Mail.app이 켜져 있을 때만** 동작하고 컴퓨터 간에 동기화되지 않는다.
 
