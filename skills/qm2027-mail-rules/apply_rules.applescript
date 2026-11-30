@@ -5,9 +5,10 @@
 -- 실행: osascript apply_rules.applescript   (결과 한 줄 요약을 돌려준다)
 
 property labelName : "indico QM2027 acceptance mails"
-property pats : {"Accepted for a Poster Presentation", "Accepted for a Parallel Talk", "Request for a Joint Presentation", "Information for oral presentation speakers"}
+property pats : {"Accepted for a Poster Presentation", "Invitation to a Poster Presentation", "Accepted for a Parallel Talk", "Request for a Joint Presentation", "Information for oral presentation speakers"}
 property ruleName : "QM2027 indico mails"
 
+with timeout of 3000 seconds
 tell application "Mail"
 	set dest to missing value
 	repeat with a in accounts
@@ -22,7 +23,9 @@ tell application "Mail"
 	set out to "dest=" & (name of account of dest) & "/" & labelName & linefeed
 
 	-- 규칙 만들기 (조건: 제목이 4개 중 하나를 포함 = any condition)
-	if not (exists rule ruleName) then
+	-- 문구 목록이 바뀌었을 수 있으므로 규칙을 항상 새로 만든다
+	if exists rule ruleName then delete rule ruleName
+	if true then -- (re)create
 		set r to make new rule at end of rules with properties {name:ruleName, all conditions must be met:false, should move message:true, move message:dest, stop evaluating rules:true}
 		tell r
 			repeat with p in pats
@@ -62,3 +65,4 @@ tell application "Mail"
 	delay 10
 	return out & "label count " & n0 & " -> " & (count of messages of dest)
 end tell
+end timeout
