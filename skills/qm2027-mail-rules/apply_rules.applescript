@@ -50,13 +50,14 @@ tell application "Mail"
 				set ms to (messages of ib whose subject contains (p as string))
 				set k to 0
 				repeat with m in ms
-					set s to subject of m
-					if s contains "QM2027" or (p as string) is "Information for oral presentation speakers" then
-						try
+					-- 규칙·Gmail 필터가 먼저 옮긴 메일은 사라져 있을 수 있으므로 오류는 건너뛴다
+					try
+						set s to subject of m
+						if s contains "QM2027" or (p as string) is "Information for oral presentation speakers" then
 							move m to dest
 							set k to k + 1
-						end try
-					end if
+						end if
+					end try
 				end repeat
 				if k > 0 then set out to out & (name of a) & " / " & p & ": " & k & linefeed
 			end repeat
